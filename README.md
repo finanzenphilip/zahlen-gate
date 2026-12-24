@@ -29,6 +29,22 @@ python3 zahlen_gate.py entwurf.md --quelle daten.md --toleranz 2
 - Unterscheidet Einheiten: `15 €` ist nicht durch `15 %` belegt.
 - Exit-Codes: 0 alles belegt, 1 Zahl ohne Beleg, 2 Datei nicht lesbar.
 
+## Einbauen
+
+Als Schritt in GitHub Actions, damit kein Entwurf mit unbelegter Zahl gemergt wird:
+
+```yaml
+- run: python3 zahlen_gate.py content/entwurf.md --quelle quellen/preise.md
+```
+
+Oder lokal als Git-Hook in `.git/hooks/pre-commit`:
+
+```sh
+python3 zahlen_gate.py content/entwurf.md --quelle quellen/preise.md || exit 1
+```
+
+Schreibt ein Agent den Entwurf, läuft der Prüfer danach als fester Schritt. Der Agent bekommt die Meldung zurück und korrigiert, bevor ein Mensch den Text sieht. Die Regeln für Agenten in diesem Repo stehen in `AGENTS.md`.
+
 ## Grenzen
 
 - Prüft, ob eine Zahl in der Quelle vorkommt, nicht ob sie dort dasselbe bedeutet. Tauscht der Entwurf zwei echte Preise, fällt das nicht auf.
